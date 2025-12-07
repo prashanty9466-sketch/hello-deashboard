@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Sensor Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<style>
+    body {
+        background: linear-gradient(120deg, #eef7ff, #d8eaff);
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h2 {
+        font-size: 30px;
+        font-weight: 600;
+        color: #0d1b4c;
+        margin-bottom: 20px;
+        text-shadow: 0 2px 2px rgba(0,0,0,0.1);
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        width: 90%;
+        max-width: 1000px;
+    }
+
+    .card {
+        background: #ffffffa6;
+        backdrop-filter: blur(12px);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: 0.3s ease-in-out;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    }
+
+    .icon {
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+
+    .value {
+        font-size: 36px;
+        font-weight: 700;
+        color: #063970;
+    }
+
+    .label {
+        font-size: 18px;
+        color: #355070;
+        margin-top: 8px;
+        text-transform: uppercase;
+        font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🌟 LIVE HEALTH & ENVIRONMENT MONITORING SYSTEM</h2>
+
+<div class="dashboard">
+    <div class="card">
+        <div class="icon">💧</div>
+        <div id="moisture" class="value">--%</div>
+        <div class="label">Soil Moisture</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">❤️</div>
+        <div id="pulse" class="value">-- BPM</div>
+        <div class="label">Heart Rate</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌡️</div>
+        <div id="temp" class="value">-- °C</div>
+        <div class="label">Temperature</div>
+    </div>
+
+    <div class="card">
+        <div class="icon">💨</div>
+        <div id="humidity" class="value">--%</div>
+        <div class="label">Humidity</div>
+    </div>
+</div>
+
+<script>
+  // 🔹 Firebase Configuration (YOUR DATA)
+  const firebaseConfig = {
+    apiKey: "AIzaSyCBCwIB2xPULO56A0SaOJSddb1h9yWHHHM",
+    authDomain: "sensor-monitor-36af9.firebaseapp.com",
+    databaseURL: "https://sensor-monitor-36af9-default-rtdb.firebaseio.com",
+    projectId: "sensor-monitor-36af9",
+    storageBucket: "sensor-monitor-36af9.firebasestorage.app",
+    messagingSenderId: "572097460334",
+    appId: "1:572097460334:web:379ea2f109718a2335ce7f"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function showLiveData(path, element) {
+      db.ref(path).on("value", (snapshot) => {
+          if(snapshot.exists()) {
+              document.getElementById(element).innerText = snapshot.val();
+          }
+      });
+  }
+
+  showLiveData("sensor/moisture", "moisture");
+  showLiveData("sensor/pulse", "pulse");
+  showLiveData("sensor/temp", "temp");
+  showLiveData("sensor/hum", "humidity");
+</script>
+
+</body>
+</html>
